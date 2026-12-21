@@ -1,6 +1,24 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>醫療器材研發中心｜BIA Academy</title><meta name="description" content="義守大學 BIA Lab 高中生專區。和林教授、小B一起探索人體力學、醫療器材與醫工職涯。"><link rel="stylesheet" href="style.css"><script defer src="site.js"></script></head><body>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>醫療器材互動實驗室｜BIA Academy</title><meta name="description" content="義守大學 BIA Lab 高中生專區。和林教授、小B一起探索人體力學、醫療器材與醫工職涯。"><link rel="stylesheet" href="style.css"><script defer src="site.js"></script><link rel="stylesheet" href="devices.css"><script defer src="devices.js"></script></head><body>
 <header class="wrap"><a href="./" class="brand"><span class="mark"></span><span>BIA Academy<small>生物力學線上科學館</small></span></a><button id="menu" aria-expanded="false" aria-controls="nav">☰ 選單</button><nav id="nav"><a href="./#halls">六大展館</a><a href="lab.html">虛擬實驗室</a><a href="future.html">醫工探索</a><a href="learn.html">自主學習</a><a class="back" href="https://biomech-isu.github.io/BIA-Lab/">返回 BIA Lab ↗</a></nav></header>
-<main><div class="wrap"><div class="crumb"><a href="./">科學館首頁</a>　/　<a href="./#halls">六大展館</a>　/　04</div><div class="intro" style="--t:#f0ebff"><div><div class="tag">04　DEVICE DESIGN</div><h1>醫療器材研發中心</h1><p>骨板離骨頭遠一點，會有什麼影響？</p></div><div class="art" aria-hidden="true" style="--x:100%;--y:50%"></div></div>
+<main><div class="wrap"><div class="crumb"><a href="./">科學館首頁</a>　/　<a href="./#halls">六大展館</a>　/　04</div><div class="tag">04　DEVICE DESIGN　 /　V4.0</div>
+<h1 class="dTitle">醫療器材互動實驗室</h1>
+<div class="options" role="group" aria-label="選擇實驗"><button data-id="plate">骨折固定</button><button data-id="hip">人工髖關節</button><button data-id="cage">脊椎融合器</button><button data-id="tooth">人工植牙</button></div>
+<section class="bench">
+<div class="screen"><div class="panelHead"><span id="viewTitle"></span><button id="labels" aria-pressed="true">標示</button></div>
+<svg viewBox="0 0 500 390" role="img" aria-label="器材與受力示意" id="diagram"></svg>
+<div class="legend"><span>● 外力</span><span>● 量測與分力</span><span>簡化剖面示意</span></div></div>
+<div class="console"><h2 id="question"></h2><div id="presets" class="options"></div>
+<div id="inputs"></div>
+<div class="meter"><div id="measure"></div><output id="number"></output><div id="secondary"></div></div>
+<div class="options"><button id="keep">＋ 記錄這組</button><button id="reset">重設參數</button></div></div>
+</section>
+<div class="lesson"><section><h3>小B 的對照實驗</h3><p id="mission"></p><details><summary>進階探索｜展開公式</summary><p id="formula"></p></details></section>
+<section><h3>林教授解說</h3><p id="reason"></p><a id="source">延伸閱讀 ↗</a></section></div>
+<section id="logbook"><h2>我的實驗紀錄</h2><p id="feedback" role="status"></p><div id="rows"></div>
+<div class="options"><button id="save">下載 CSV</button><button id="clear">清除此主題紀錄</button></div>
+<small>紀錄只保留在這次開啟的頁面，切換實驗時會保留各組數據。請在重新整理前下載。</small></section>
+<p class="disclaimer">圖示未按實際比例繪製。預設值是假設的教學條件，結果不能用來判斷器材安全性、選擇手術方式或預測個人治療結果。</p>
+<div class="links"><a href="body.html">← 回到 3D 動態關節實驗</a></div>
 <article><div class="tag">林教授導覽</div><p>把骨折固定的臨床問題，拆成可以控制、量測和驗證的工程實驗。</p>
 <details open><summary>01　提出假設｜先想像一把尺</summary><p>把尺的一端固定，分別在靠近和遠離固定端的地方施加相同的垂直力。施力點越遠，固定端的彎矩越大。研究者也會問，骨板離骨頭的距離會怎樣改變骨釘承受的彎矩？</p></details><details><summary>02　設計模型｜一次改一件事</summary><p>建立兩組相同骨骼、骨折間隙、骨板和骨釘配置的模型，只改變骨板與骨頭的距離。用電腦把模型分成許多小單元，估算每個區域的變形，這就是有限元素分析的一種應用。</p></details><details><summary>03　實體測試｜模擬和實驗相符嗎？</summary><p>在材料試驗機上以相同方式施力，記錄兩組的位移。比較相同負荷下的變形，也可以換成扭轉試驗。若結果與電腦預測不同，先檢查夾具怎麼固定、材料和接觸條件怎麼設定。</p></details><details><summary>04　比較設計｜越硬就一定越好嗎？</summary><p>設計團隊還要考慮重量、可用空間、反覆受力與骨折處的活動需求。單一試驗只能回答特定條件下的問題。看看 BIA Lab 如何研究骨板、舟狀骨骨釘及客製化矯具。</p></details>
 <div class="links"><a href="https://biomech-isu.github.io/BIA-Lab/research.html" >探索 BIA Lab 真實研究 ↗</a></div>
