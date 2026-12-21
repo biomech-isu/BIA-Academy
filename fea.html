@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>虛擬有限元素分析實驗室｜BIA Academy</title><meta name="description" content="義守大學 BIA Lab 高中生專區。和林教授、小B一起探索人體力學、醫療器材與醫工職涯。"><link rel="stylesheet" href="style.css"><script defer src="site.js"></script><link rel="stylesheet" href="fea.css"><script defer src="fea.js"></script></head><body>
+<header class="wrap"><a href="./" class="brand"><span class="mark"></span><span>BIA Academy<small>生物力學線上科學館</small></span></a><button id="menu" aria-expanded="false" aria-controls="nav">☰ 選單</button><nav id="nav"><a href="./#halls">六大展館</a><a href="lab.html">虛擬實驗室</a><a href="future.html">醫工探索</a><a href="learn.html">自主學習</a><a class="back" href="https://biomech-isu.github.io/BIA-Lab/">返回 BIA Lab ↗</a></nav></header>
+<main class="wrap">
+<div class="crumb"><a href="./">科學館首頁</a>　/　<a href="lab.html">虛擬力學實驗室</a>　/　有限元素分析</div>
+<div class="tag">V5.0　FINITE ELEMENT LAB</div>
+<h1>虛擬有限元素分析實驗室</h1>
+<div class="models" role="group" aria-label="試件"><button data-m="plate">實心骨板</button><button data-m="window">開孔骨板</button><button data-m="shaft">長骨骨幹</button><button data-m="cage">脊椎融合器</button></div>
+<div class="bench">
+<section class="screen">
+<div class="toolbar"><button id="vm" aria-pressed="true">等效應力</button><button id="disp" aria-pressed="false">總位移</button><button id="mesh" aria-pressed="true">網格</button><button id="warp" aria-pressed="false">放大變形</button></div>
+<div id="scene"><canvas id="plot" tabindex="0" aria-label="試件三維雲圖。拖曳或用方向鍵旋轉，點選表面查詢數值。"></canvas><span id="status" role="status">正在建立網格…</span></div>
+<div id="legend"><div id="scale"></div><div id="ticks"></div></div>
+<div id="read">點選試件表面，讀取元素數值</div>
+<div class="toolbar"><button id="home">斜視</button><button id="top">俯視</button><button id="front">正視</button><button id="less" aria-label="縮小">−</button><button id="more" aria-label="放大">＋</button></div>
+<p id="key">拖曳旋轉　<span>● 固定端</span>　<strong>↓ 施力方向</strong></p>
+</section>
+<section class="panel"><h2 id="question"></h2><p id="size"></p>
+<fieldset id="params"><legend>試驗條件</legend>
+<label>外力大小 <output id="forceText" for="loadN"></output><input id="loadN" type="range" min="5" max="200" step="5" value="50"></label>
+<div class="pair"><label>施力方向<select id="axis"><option value="1">橫向彎曲 −Y</option><option value="0">軸向壓縮</option><option value="2">側向彎曲 −Z</option></select></label><label>邊界條件<select id="reverse"><option value="0">左端全固定</option><option value="1">右端全固定</option></select></label>
+<label>楊氏係數<select id="E"><option value="110000">110 GPa</option><option value="200000">200 GPa</option><option value="17000">17 GPa</option><option value="3600">3.6 GPa</option></select></label>
+<label id="thick">骨板厚度（mm）<select id="thickness"><option>4</option><option selected>5</option><option>6</option></select></label>
+<label>網格<select id="level"><option value="1">標準</option><option value="2">細化</option></select></label>
+<label>卜松比<select id="nu"><option value="0.3">0.30</option><option value="0">0（手算驗證）</option></select></label></div></fieldset>
+<div id="stats"><div>最大等效應力<b id="smax">—</b></div><div>最大總位移<b id="umax">—</b></div></div>
+<p id="count"></p><div id="warning" role="status"></div>
+<div class="models"><button id="keep" disabled>記錄這組</button><button id="reset">重設試件</button></div>
+</section></div>
+<section class="note"><h2>小B 的挑戰</h2><p id="task"></p><p id="check"></p></section>
+<section class="book"><h2>實驗紀錄</h2><p id="compare" role="status">記錄第一組，再改變一項參數，對照兩組最大值。</p>
+<div id="rows"></div><div class="models"><button id="csv" disabled>下載紀錄 CSV</button><button id="export" disabled>匯出目前模型與結果</button><button id="clear" disabled>清空紀錄</button></div>
+<small>紀錄暫存在這個分頁，重新整理前請先下載。模型檔使用 JSON 格式。</small></section>
+<article>
+<h2>林教授導覽｜怎麼讀雲圖？</h2>
+<p>把試件切成小格子，每格稱為元素，角落是節點。固定一端，在另一端均勻施力。程式先算出各節點移動多遠，再由變形推算每個元素中心的應力。</p>
+<p>顏色依當次結果自動縮放，紅色只表示這一組的高值。比較不同設計請看數字和單位。應力圖採元素中心值，位移圖用每個元素八個節點的總位移平均值著色，最大總位移則取全模型節點最大值。內部極值可能被表面遮住。</p>
+<details><summary>進階探索｜方程式與模型限制</summary>
+<p>三維線性靜力分析採用八節點六面體、2 × 2 × 2 高斯積分、均質等向性線彈性材料及小變形假設。以 Cholesky 分解求解 K u = F，依元素中心應變計算 von Mises 等效應力。固定面三向位移為零，對端面上各單元依面積分配外力。載重大小改變時依線性關係縮放。</p>
+<p>薄板彎曲時，線性元素可能偏硬。固定邊界與方孔角落的局部應力對網格敏感，兩種密度不足以證明收斂。骨幹與融合器以矩形空心管近似，骨板方孔用來展示幾何效應。未模擬螺釘接觸、骨質差異、疲勞或破壞。僅作科普教學，不可據此判斷醫材安全或臨床效果。</p>
+<p>參考 <a href="https://solidmechanics.org/text/Chapter8_1/Chapter8_1.htm">Bower《Applied Mechanics of Solids》8.1</a>、<a href="https://ansyshelp.ansys.com/public/Views/Secured/corp/v251/en/wb_sim/ds_Equiv_Stress.html">ANSYS 等效應力說明</a>。</p></details>
+<details><summary>匯入外部分析結果｜本機檢視</summary>
+<p>先匯出模型作為範本。若使用 ANSYS，請先將線性六面體結果轉為相同 JSON 結構。此處不能直接讀取 .rst 或 .wbpz。檔案只在瀏覽器內處理，切換試件即可離開檢視模式。</p>
+<p>nodes 為 [x,y,z] 節點陣列（mm），U 是按節點排列的扁平位移陣列 [ux,uy,uz,…]（mm），cells 為每格 8 個從 0 起算的節點索引，局部順序 000、001、010、011、100、101、110、111，stress 是每元素一個中心等效應力（MPa）。最多 5,000 元素、12,000 節點及 5 MB。請自行確認拓撲、單位和物理意義。</p>
+<input id="file" type="file" accept=".json" aria-label="選取結果 JSON"><p id="filemsg" role="status"></p></details>
+<div class="jump"><a href="design.html">← 醫療器材互動實驗室</a><a href="learn.html">自主學習 →</a></div></article></main>
+<footer><div class="wrap"><div class="bar"><span>義守大學　生物力學創新應用實驗室</span><a href="https://biomech-isu.github.io/BIA-Lab/">返回 BIA Lab ↗</a></div></div></footer></body></html>
