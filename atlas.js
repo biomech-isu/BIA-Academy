@@ -16,12 +16,45 @@ const parts=[
 ['足部',[.34,-2.68,.39],'足弓如何幫助我們走路？','走路時，足弓在承重下會稍微變形，再回復形狀。足部的肌肉、韌帶和足底筋膜一起參與支撐與能量儲存。','看看紙橋實驗，試著比較同樣的材料改變形狀後，承載能力有什麼不同。','learn']]
 const $=id=>document.getElementById(id),canvas=$('human'),ctx=canvas.getContext('2d'),space=$('space')
 const links={landing:['看落地力學的計算','#landing'],lab:['試試手臂力矩實驗','lab.html'],applications:['探索力學應用','applications.html'],research:['探索 BIA Lab 研究','https://biomech-isu.github.io/BIA-Lab/research.html'],design:['探索醫材研發','design.html'],learn:['做紙橋實驗','learn.html']}
-let yaw=0,pitch=0,zoom=1,active=9,wire=false,labels=true,W,H,D,vertices,faces,normals,frame,points=[]
+let yaw=0,pitch=0,zoom=1,active=9,wire=false,labels=true,W,H,D,vertices,faces,normals,frame,points=[],mirror=[]
+const surface=document.createElement('canvas'),paintBones=makeSkeleton()
+let opacity=.32
+const guides=[
+ ['顱骨','頭顱上方的骨頭形成硬殼，包住大腦。轉到側面，看看頭顱下方如何連到頸椎。'],
+ ['下顎骨','沿著下巴往耳朵方向找，下顎骨的後上方與顳骨形成顳顎關節。'],
+ ['頸椎','七節頸椎支撐頭部。切到側面，想像頭部往前移時，重力的力臂會怎麼變。'],
+ ['鎖骨、肩胛骨與肱骨','從正面找橫向的鎖骨，再轉到背面找肩胛骨。它們連接軀幹與上肢。'],
+ ['肋骨、胸骨與胸椎','胸廓像一個有彈性的籠子，保護心臟與肺。背面的肋骨連到胸椎，最下方兩對肋骨的前端則是自由的。'],
+ ['橈骨與尺骨','前臂有兩根長骨。手掌翻轉時，橈骨會繞著尺骨移動。'],
+ ['腰椎','在肋骨和骨盆之間找五節腰椎。它們把上半身的負荷傳向骨盆。'],
+ ['腕骨與掌骨','從前臂往指尖找，手腕的小骨頭把力量傳到前臂，圖中將腕骨合併顯示。'],
+ ['骨盆與股骨','股骨頭像球，嵌入骨盆的髖臼。走路時，力量透過這個關節在軀幹與腿之間傳遞。'],
+ ['髕骨與脛骨','側面看膝蓋前方的小骨頭就是髕骨。它讓伸膝肌腱離關節轉軸更遠，增加力臂。'],
+ ['腓骨與距骨','小腿外側較細的是腓骨。它和脛骨一起夾住距骨的上方，形成踝關節。'],
+ ['跟骨與蹠骨','從側面看腳跟到前腳掌之間的弧線。足弓還需要韌帶與肌肉共同支撐。']
+]
+const heart=parts[4],thorax=['胸廓',[0,1.19,.285],'肋骨為什麼不長成一整塊硬板？', '肋骨之間留有空間，前方還有能彎曲的肋軟骨。吸氣時，肌肉帶動肋骨向上、向外移動，讓胸腔有更多空間。','轉到背面找肋骨的起點，再轉回正面，找找哪些肋骨沒有接到胸骨。','applications']
 const buttons=parts.map(([name],i)=>{
  $('parts').add(new Option(String(i+1).padStart(2,'0')+'　'+name,i))
  const b=document.createElement('button');b.textContent=name;b.onclick=()=>select(i,true);$('pins').append(b);return b
 })
+function layer(value){
+ const open=$('challenge').open
+ opacity=value/100
+ $('skin').value=value;$('amount').textContent=value+'%'
+ document.querySelectorAll('[data-skin]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.skin)===(value===100||value===0?value:32)))
+ $('wire').disabled=!value
+ parts[4]=value===100?heart:thorax
+ buttons[4].textContent=parts[4][0];$('parts').options[4].textContent='05　'+parts[4][0]
+ select(active)
+ $('challenge').open=open
+}
+$('skin').oninput=e=>layer(+e.target.value)
+document.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>layer(+b.dataset.skin))
 function select(i,fromModel=false){
+ $('boneInfo').hidden=opacity===1
+ $('boneInfo').textContent=guides[i].join(' ｜ ')
+
  active=i
  const [name,,title,body,task,key]=parts[i]
  $('parts').value=i;$('ask').textContent=title;$('explain').textContent=body;$('task').textContent=task;$('challenge').open=false
@@ -61,12 +94,19 @@ function render(){
  $('scale').textContent=Math.round(zoom*100)+'%'
  $('minus').disabled=zoom<=1;$('plus').disabled=zoom>=3
  document.querySelectorAll('[data-angle]').forEach(b=>b.setAttribute('aria-pressed',Math.cos(yaw-b.dataset.angle*Math.PI/180)>.9999&&Math.abs(pitch)<.01))
- if(!vertices)return
+ if(!vertices&&opacity>0)return
  let c=Math.cos(yaw),s=Math.sin(yaw),t=Math.cos(pitch),u=Math.sin(pitch)
  function rot([x,y,z]){let a=c*z-s*x;return [c*x+s*z,t*y-u*a,t*a+u*y]}
  let scale=H*.161*zoom,center=rot(parts[active][1]),shift=Math.min(1,(zoom-1)*1.2)
  let ox=W/2-center[0]*scale*shift,oy=H/2+center[1]*scale*shift
  function project(p){let [x,y,z]=rot(p);return [ox+scale*x,oy-scale*y,z]}
+ ctx.clearRect(0,0,W,H)
+ if(opacity<1)paintBones(ctx,project,rot,scale,active)
+ if(opacity>0){
+ drawSkin(surface.getContext('2d'))
+ ctx.globalAlpha=opacity;ctx.drawImage(surface,0,0,W,H);ctx.globalAlpha=1
+ }
+ function drawSkin(ctx){
  let P=vertices.map(project),pt=parts[active][1],radius=[.39,.21,.19,.25,.27,.22,.33,.21,.32,.26,.18,.23][active]
  // Directional lighting and depth-sorted surface triangles. Picking uses the same projected geometry.
  let shades=normals.map(n=>{let [x,y,z]=rot(n);return Math.max(0,-.43*x+.57*y+.69*z)+.28*Math.pow(1-Math.abs(z),3)})
@@ -78,11 +118,13 @@ function render(){
  let l=(shades[a]+shades[b]+shades[c])/3
  let x=vertices[a],y=vertices[b],z=vertices[c],dist=0
  for(let k=0;k<3;k++){let val=(x[k]+y[k]+z[k])/3;dist+=(val-pt[k])**2}
- let hot=dist<radius*radius
+ let hot=opacity===1&&dist<radius*radius
  ctx.fillStyle=hot?'rgb('+(195+60*l)+','+(66+100*l)+','+(18+65*l)+')':'rgb('+(25+130*l)+','+(85+138*l)+','+(145+108*l)+')'
  ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.lineTo(C[0],C[1]);ctx.closePath()
  ctx.fill();ctx.strokeStyle=wire?'#052846':ctx.fillStyle;ctx.lineWidth=wire?.7:1;ctx.stroke()
  }
+ }
+ mirror=parts.map(([, [x,y,z]],i)=>project([i===4?x:-x,y,z]))
  points=parts.map(p=>project(p[1]))
  let paths='',bw=parseFloat(getComputedStyle(buttons[0]).width)
  for(let side=0;side<2;side++){
@@ -101,6 +143,7 @@ function render(){
 }
 function resize(){
  W=space.clientWidth;H=space.clientHeight;D=Math.min(2,devicePixelRatio||1)
+ surface.width=W*D;surface.height=H*D;surface.getContext('2d').setTransform(D,0,0,D,0,0)
  canvas.width=W*D;canvas.height=H*D;ctx.setTransform(D,0,0,D,0,0);draw()
 }
 function magnify(x){zoom=Math.max(1,Math.min(3,x));draw()}
@@ -140,12 +183,13 @@ canvas.onpointerup=e=>{
  fingers.delete(e.pointerId)
  if(!tap||!points.length)return
  const box=canvas.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top
- let d=points.map(([a,b,z])=>Math.hypot(x-a,y-b)-z*3),m=Math.min(...d)
+ const distance=([a,b,z])=>Math.hypot(x-a,y-b)-z*3
+ let d=points.map((p,i)=>Math.min(distance(p),distance(mirror[i]))),m=Math.min(...d)
  if(m<Math.max(35,H*.075*zoom))select(d.indexOf(m),true)
  tap=null
 }
 canvas.onpointercancel=e=>{fingers.delete(e.pointerId);tap=null}
-resize();new ResizeObserver(resize).observe(space);select(active)
+resize();new ResizeObserver(resize).observe(space);layer(32)
 fetch('figure.bin').then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}).then(buf=>{
  if(buf.byteLength!==14216)throw Error()
  mesh(buf);$('load').hidden=true;draw()
