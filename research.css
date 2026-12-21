@@ -1,0 +1,38 @@
+h1{font-size:clamp(25px,3.8vw,43px);line-height:1.3;margin:6px 0}
+.lead,.fine,small{color:#48617b}
+#cases,.controls,.strip,#variants,.pair{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#cases{margin:20px 0 14px}.strip{justify-content:space-between}
+main button{background:white;font-weight:700;color:#12447e;font-size:15px;border:1px solid #acc5de;padding:8px 15px;border-radius:12px}
+main button:hover{border-color:#f67531}main button[aria-pressed=true],#save{background:#124586;border-color:#124586;color:white}
+#cases button{flex:auto;font-size:16px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;border-radius:23px;overflow:hidden;background:#f1f6fb}
+.viewer{display:flex;flex-direction:column;justify-content:center;min-width:0;color:white;text-align:center;background:linear-gradient(#bdf4ff09 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#bdf4ff09 1px,transparent 1px) 0 0/28px 28px,radial-gradient(ellipse,#194870,#071b37);padding:22px}
+.viewer .strip{font:bold 15px Arial;color:#8ce2ff;letter-spacing:1px}
+.viewer button{background:#112f50;border-color:#6285a6;color:white;padding:6px 15px;font-size:14px}
+.viewer button[aria-pressed=true]{background:#acf1ff;color:#133355}
+#model{display:block;touch-action:none;width:100%;height:clamp(310px,41vh,435px);cursor:grab}
+#caption{color:#ffce91;font-size:16px;font-weight:bold}
+.controls{justify-content:center;margin:14px 0 10px}.viewer small{color:#b6cfe5;font-size:13px}
+.evidence{padding:28px;align-self:center;min-width:0}
+h2{font-size:clamp(21px,2.2vw,27px);line-height:1.42;margin:8px 0 12px}
+#method{color:#185183;font-weight:bold;font-size:14px}
+.gallery p,.pair p,.fine,.book label{font-size:16px;line-height:1.72}
+#variants{margin:15px 0}#variants button{padding:6px 12px;font-size:14px}
+#dataPane{padding:17px 18px;background:white;border-radius:15px;border:1px solid #d8e8f3}
+#metric{font-size:15px;color:#125096}
+#chart{margin:8px 0 12px}
+.barline{display:grid;grid-template-columns:78px 1fr max-content;align-items:center;gap:8px;font-size:14px;margin:5px 0}
+.track{background:#e7f1f9;border-radius:7px;overflow:hidden}
+.track i{display:block;height:13px;background:#3478be;border-radius:7px}.on i{background:#f57934}.on{font-weight:bold}
+#chart strong{display:block;font-size:24px;color:#113f79}
+#finding{font-size:15px}#refs a{display:block;font-size:14px;text-decoration:underline;margin:6px 0}
+summary{font-size:15px}#limits{font-size:14px}
+.pair{align-items:stretch;margin:18px 0;gap:16px}.pair>div{flex:1 1 350px;padding:23px;border-radius:18px;background:#fff4e4}.pair .quiz{background:#eaf6f5}
+h3{margin:0 0 8px;font-size:19px}#choices button{display:block;width:100%;text-align:left;margin-top:7px}
+#feedback{margin-top:10px;font-weight:bold;color:#0d5b56}
+input{width:100%;accent-color:#175797}output{font-size:21px;margin:7px 0}
+.book{padding:20px 24px;border:1px solid #cedfeb;border-radius:18px}
+textarea{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid #a9bfd7;margin:8px 0}
+.book small{display:block;margin-top:8px}
+@media(max-width:850px){.gallery{grid-template-columns:1fr}.viewer{padding:14px}#model{height:290px}.evidence,.book,.pair>div{padding:17px}}
+@media(max-width:540px){#cases button,main button{font-size:14px;padding:6px 9px}#cases{gap:5px}.gallery{margin:0 -2vw}.viewer button{padding:5px 10px}.viewer small{font-size:11px}#model{height:245px}.lead{font-size:15px}#dataPane{padding:12px}.barline{font-size:13px;grid-template-columns:67px 1fr max-content;gap:4px}.controls{gap:5px}.viewer .strip{font-size:13px}#variants button{padding:5px 8px}.book .strip{font-size:14px}}
