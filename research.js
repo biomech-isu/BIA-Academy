@@ -93,6 +93,7 @@ function answer(j){
 function open(){
  id=names.includes(location.hash.slice(1))?location.hash.slice(1):names[0]
  const n=names.indexOf(id);c=cases[id];s=state[n];mark('cases',n)
+ if(document.getElementById('studyLink'))document.getElementById('studyLink').href='learn.html?topic='+(({tibia:'plate',spine:'cage',teeth:'tooth',jaw:'fea',wrist:'wrist'})[id])
  for(const [k,v] of Object.entries({serial:'0'+(n+1)+'  /  05　'+c.title,method:c.method,question:c.q,protocol:c.protocol,metric:c.metric,limits:c.limit,experiment:c.ex,explain:c.explain,prompt:c.prompt}))$(k).textContent=v
  buttons('variants',c.options,change);buttons('choices',c.choices,answer)
  $('refs').replaceChildren(...c.refs.map(([name,href])=>{let a=document.createElement('a');a.href=href;a.textContent=name+' ↗';a.target='_blank';a.rel='noopener';return a}))

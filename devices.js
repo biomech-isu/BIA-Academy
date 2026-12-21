@@ -126,6 +126,7 @@ function list(){
 function openCase(){
  id=Object.hasOwn(cases,location.hash.slice(1))?location.hash.slice(1):'plate'
  c=cases[id]
+ if(document.getElementById('studyLink'))document.getElementById('studyLink').href='learn.html?topic='+(id)
  document.querySelectorAll('[data-id]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))
  for(let [el,val] of Object.entries({viewTitle:c.title,question:c.q,mission:c.task,reason:c.note,formula:c.formula,measure:c.metric}))$(el).textContent=val
  $('source').href=c.ref;$('formula').parentNode.open=false
