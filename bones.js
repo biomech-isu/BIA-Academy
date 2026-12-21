@@ -9,6 +9,7 @@ function makeSkeleton(){
   line(g,r,a,at(.33),at(.67),b)
   for(let t of [0,1]){ball(g,at(t),r*1.63,r*1.25,r*1.5);ball(g,at(t ? .94 : .06),r*1.25)}
  }
+ ball(0,[0,2.11,-.089],.10,.09,.12)
  ball(0,[0,2.47,-.035],.263,.292,.292)
  ball(0,[0,2.275,.149],.2,.142,.148)
  ball(0,[0,2.235,.291],.032,.05,.02,true)
@@ -52,8 +53,8 @@ function makeSkeleton(){
   line(8,.069,p(.104,.028,-.184),p(.3,.10,-.088),p(.283,-.123,.016),p(.163,-.273,.159),p(.012,-.252,.19))
   line(8,.044,p(.265,-.121,.014),p(.173,-.344,-.064),p(.012,-.252,.19))
   ball(8,p(.253,-.155,.022),.079)
-  line(8,.059,p(.253,-.155,.022),p(.372,-.23,.016))
-  shaft(8,p(.372,-.23,.016),p(.318,-1.25,.027),.064)
+  line(12,.059,p(.253,-.155,.022),p(.372,-.23,.016))
+  shaft(12,p(.372,-.23,.016),p(.318,-1.25,.027),.064)
   for(let x of [.267,.368])ball(9,p(x,-1.267,.025),.065,.07,.084)
   ball(9,p(.318,-1.305,.158),.059,.076,.037)
   shaft(9,p(.297,-1.39,.034),p(.309,-2.417,-.012),.055)
@@ -65,15 +66,17 @@ function makeSkeleton(){
    line(11,.02,p(.34,-2.536,.01),p(x,-2.56,.166),p(x,-2.654,.354),p(x,-2.648,.513-j*.021))
   }
  }
- return function paint(ctx,project,rot,scale,active){
+ return function paint(ctx,project,rot,scale,active,pose){
   const xyz=[[1,0,0],[0,1,0],[0,0,1]].map(rot)
   const order=pieces.map(b=>{
-   let p=project(b.p),q=b.q&&project(b.q)
-   return {b,p,q,z:q?(p[2]+q[2])/2:p[2]}
+   const joint=pose?.transform(b)
+   const point=v=>project(joint?joint.move(v):v)
+   let p=point(b.p),q=b.q&&point(b.q)
+   return {b,p,q,joint,z:q?(p[2]+q[2])/2:p[2]}
   }).sort((a,b)=>a.z-b.z)
   ctx.lineCap='round'
-  for(let {b,p:[x,y],q,z} of order){
-   let r=b.r*scale,hot=b.g===active
+  for(let {b,p:[x,y],q,joint,z} of order){
+   let r=b.r*scale,hot=(b.g===12?8:b.g)===active
    let light=hot?'#ffe19c':'#fffef1',mid=hot?'#ff9538':'#e6ddbe',shade=hot?'#b73b13':'#838888'
    ctx.beginPath()
    if(q){
@@ -82,7 +85,8 @@ function makeSkeleton(){
     grad.addColorStop(0,shade);grad.addColorStop(.38,light);grad.addColorStop(.75,mid);grad.addColorStop(1,shade)
     ctx.moveTo(x,y);ctx.lineTo(q[0],q[1]);ctx.lineWidth=r*2;ctx.strokeStyle=grad;ctx.stroke()
    }else{
-    const rr=[b.r*b.r,b.h*b.h,b.d*b.d],sum=(i,j)=>rr.reduce((v,a,k)=>v+a*xyz[k][i]*xyz[k][j],0)
+    const axes=joint?[[1,0,0],[0,1,0],[0,0,1]].map(v=>rot(joint.vector(v))):xyz
+    const rr=[b.r*b.r,b.h*b.h,b.d*b.d],sum=(i,j)=>rr.reduce((v,a,k)=>v+a*axes[k][i]*axes[k][j],0)
     let a=sum(0,0),c=sum(1,1),f=-sum(0,1),h=Math.hypot(a-c,2*f)
     let rx=scale*Math.sqrt((a+c+h)/2),ry=scale*Math.sqrt((a+c-h)/2)
     ctx.ellipse(x,y,rx,ry,.5*Math.atan2(2*f,a-c),0,Math.PI*2)

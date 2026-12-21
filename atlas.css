@@ -35,3 +35,25 @@
 #wire:disabled{opacity:.45;cursor:default}
 @media(max-width:530px){#space{height:370px}#layers{padding-top:10px;gap:7px}#blend{gap:6px}}
 #blend #amount{color:#fff;font:bold 14px/1.5 sans-serif;text-align:right}
+#modes,#player{display:flex;align-items:center;justify-content:center;gap:10px}
+#modes{margin:0 0 18px;flex-wrap:wrap;justify-content:start}
+#modes button,#restore{background:white;border:1px solid #b2cce1;font-size:16px;font-weight:bold;padding:8px 20px;border-radius:14px;color:#134785}
+#modes button[aria-pressed=true]{background:#154b99;color:white;border-color:#154b99;box-shadow:inset 0 -4px #ff883f}
+#modes button:hover,#restore:hover{border-color:#f47735}
+#player{font-size:14px;padding:5px 8px}
+#player #play{background:#ff9755;color:#09203f;border:0;min-width:82px}
+#player output{font-size:16px;color:white;min-width:40px}
+#bend{width:39%;accent-color:#ff9755;min-width:40px}
+#lesson{padding:24px 30px}
+#lesson h2{margin-top:10px;line-height:1.45}
+#reading{padding:12px 18px;background:#123d72;color:#e1f7ff;border-radius:14px;font-size:14px}
+#answer{color:#ffba7d;font:700 31px/1.4 Arial}
+#lesson label{display:flex;justify-content:space-between;align-items:center;margin:10px 0 0;font-weight:bold;font-size:16px}
+#lesson output:not(#answer){font-size:16px}
+#lesson input{width:100%;margin:0;accent-color:#12549a;height:24px}
+#lesson p,#fold summary{font-size:15px;line-height:1.65}
+#tryIt{margin:10px 0;padding:10px 14px;border-left:4px solid #ff883f;background:#fff5e8}
+#tryIt:before{content:'小B 挑戰　';color:#a03908;font-weight:bold}
+#restore{margin-top:12px;font-size:14px;padding:5px 12px}
+#view:has(#player:not([hidden])){display:flex;flex-direction:column;justify-content:center}
+@media(max-width:600px){#modes{gap:5px}#modes button{font-size:14px;padding:6px 8px;flex:auto}#lesson{padding:18px}#player{gap:6px;font-size:13px}#player #play{min-width:68px;padding:0 6px}#bend{flex:1;width:15%}#space:has(#pins[hidden]){height:320px}}

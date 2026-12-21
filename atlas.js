@@ -92,15 +92,23 @@ function draw(){if(!frame)frame=requestAnimationFrame(render)}
 function render(){
  frame=0
  $('scale').textContent=Math.round(zoom*100)+'%'
- $('minus').disabled=zoom<=1;$('plus').disabled=zoom>=3
+ $('minus').disabled=zoom<=1;$('plus').disabled=zoom>=(lab.pose?6:3)
  document.querySelectorAll('[data-angle]').forEach(b=>b.setAttribute('aria-pressed',Math.cos(yaw-b.dataset.angle*Math.PI/180)>.9999&&Math.abs(pitch)<.01))
- if(!vertices&&opacity>0)return
+ if(!vertices&&opacity>0&&!lab.pose)return
  let c=Math.cos(yaw),s=Math.sin(yaw),t=Math.cos(pitch),u=Math.sin(pitch)
  function rot([x,y,z]){let a=c*z-s*x;return [c*x+s*z,t*y-u*a,t*a+u*y]}
- let scale=H*.161*zoom,center=rot(parts[active][1]),shift=Math.min(1,(zoom-1)*1.2)
+ let pose=lab.pose,scale=H*.161*zoom,center=rot(pose?pose.target:parts[active][1]),shift=Math.min(1,(zoom-1)*1.2)
  let ox=W/2-center[0]*scale*shift,oy=H/2+center[1]*scale*shift
  function project(p){let [x,y,z]=rot(p);return [ox+scale*x,oy-scale*y,z]}
  ctx.clearRect(0,0,W,H)
+ if(pose){
+  paintBones(ctx,project,rot,scale,active,pose)
+  const [x,y]=project(pose.pivot)
+  ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.strokeStyle='#61fff5';ctx.lineWidth=2;ctx.stroke()
+  if(Math.cos(yaw-Math.PI/2)>.9999&&Math.abs(pitch)<.01)drawForces(ctx,project,pose,W,H)
+  points=[];$('lines').innerHTML=''
+  return
+ }
  if(opacity<1)paintBones(ctx,project,rot,scale,active)
  if(opacity>0){
  drawSkin(surface.getContext('2d'))
@@ -146,7 +154,7 @@ function resize(){
  surface.width=W*D;surface.height=H*D;surface.getContext('2d').setTransform(D,0,0,D,0,0)
  canvas.width=W*D;canvas.height=H*D;ctx.setTransform(D,0,0,D,0,0);draw()
 }
-function magnify(x){zoom=Math.max(1,Math.min(3,x));draw()}
+function magnify(x){zoom=Math.max(1,Math.min(lab.pose?6:3,x));draw()}
 function reset(){pitch=yaw=0;magnify(1)}
 $('home').onclick=reset
 $('plus').onclick=()=>magnify(zoom+.5);$('minus').onclick=()=>magnify(zoom-.5)
@@ -189,7 +197,18 @@ canvas.onpointerup=e=>{
  tap=null
 }
 canvas.onpointercancel=e=>{fingers.delete(e.pointerId);tap=null}
-resize();new ResizeObserver(resize).observe(space);layer(32)
+const lab=motionLab((id,init)=>{
+ if(init){
+  $('pins').hidden=!!id
+  pitch=0;yaw=id?Math.PI/2:0
+  if(id){
+   active=id
+   zoom=({9:1.85,6:1.65,5:1.85,1:5.5})[id]
+  }else{zoom=1;select(active)}
+ }
+ draw()
+})
+resize();new ResizeObserver(resize).observe(space);layer(32);lab.open(9)
 fetch('figure.bin').then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}).then(buf=>{
  if(buf.byteLength!==14216)throw Error()
  mesh(buf);$('load').hidden=true;draw()
