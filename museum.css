@@ -1,0 +1,103 @@
+:root{--navy8:#102e54;--ocean8:#10519c;--muted8:#50657c}
+header.wrap{height:78px}header .brand{flex-shrink:0}
+header nav{gap:clamp(16px,2vw,33px)}
+header nav a{font-size:16px;white-space:nowrap}
+header .passportLink{display:flex;align-items:center;justify-content:center;gap:7px;padding:7px 14px;border-radius:24px;background:#edf5ff;color:#104782}
+#stamps{font:700 13px Arial;color:white;background:#16539c;padding:5px 8px;border-radius:24px}
+footer small{font:13px/1.6 Arial;color:#b9d7f3}
+#welcome{background:linear-gradient(110deg,#f1faff,#d3e7ff);overflow:hidden}
+#welcome .wrap{position:relative;isolation:isolate}
+#welcome img{position:absolute;top:0;right:-9%;height:100%;width:70%;object-fit:cover;object-position:69% 21%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 26%,#000 96%,transparent)}
+.intro8{padding:clamp(56px,6.2vw,92px) 0;position:relative;z-index:1}
+.eyebrow{display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px;letter-spacing:.075em;color:#184c82}
+.eyebrow:before{content:"";height:3px;width:32px;background:#fa742e}
+#welcome h1{font-size:clamp(44px,4.85vw,70px);margin:14px 0 19px;font-weight:900;letter-spacing:-.035em}
+#welcome h1 span{color:#1859a0}
+#welcome p{font-size:clamp(16px,1.42vw,20px);color:#2d4f6c;line-height:1.85}
+#welcome .btn{font-weight:bold;font-size:16px;padding:12px 23px;box-shadow:0 4px 14px #10376710}
+#welcome .btn.alt{background:#fff;border-color:#c3d9eb;color:#164786}
+#welcome .btn.alt:hover{background:#dfefff}
+#museum .bar{margin:48px 0 21px}#museum .tag{font-size:12px;letter-spacing:2.4px}
+#museum h2{font-size:clamp(26px,2.4vw,34px);margin-top:4px}
+#paths,#badges,.specialGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#paths>div,#badges>div{--tint:#e5f7f3;--tone:#076959}
+#paths>div:nth-child(2),#badges>div:nth-child(2){--tint:#e8f1ff;--tone:#134d9c}
+#paths>div:nth-child(3),#badges>div:nth-child(3){--tint:#f1ebff;--tone:#624198}
+.path8{padding:21px 22px;background:var(--tint);border-radius:20px;position:relative}
+.path8 a,.path8 h3{color:var(--tone)}.path8 h3{font-size:23px;line-height:1.4;margin:5px 0 10px}
+.path8 p{font-size:15px;line-height:1.7;color:#304e65;margin-bottom:16px}
+.path8 small{font-size:14px;color:var(--tone);font-weight:700}
+.path8 .emblem{position:absolute;right:17px;top:17px;transform:rotate(9deg)}
+.emblem{width:56px;height:56px;flex-shrink:0;display:grid;place-items:center;background:#fff;color:var(--tone);border-radius:50%;box-shadow:0 3px 6px #2440550d}
+.emblem svg{width:35px;height:35px}
+.path8 .end8,.tools8,.coach,.quick,.missionHead,.badgetop{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.path8 .end8{justify-content:space-between;border-top:1px solid #24426620;padding-top:14px}
+.end8 a{font-size:16px;font-weight:700}
+.path8 a:hover,.quick a:hover,.tools8 a:hover,#suggestion a:hover,.badgeStep:hover{text-decoration:underline}
+.dots8{display:flex;gap:5px}.dots8 i{width:18px;height:6px;border-radius:4px;background:#fff}.dots8 i.fill{background:var(--tone)}
+.quick{margin:0 0 18px;gap:10px;color:#2e506f;font-size:15px}.quick a{border:1px solid #cbdfee;border-radius:22px;padding:4px 15px}
+#museum .grid{gap:21px}#museum .art{aspect-ratio:1.51}
+#museum .card{border-radius:18px;box-shadow:0 4px 15px #193e6210}
+#museum .copy{padding:16px 18px 20px}#museum .copy h3{font-size:21px}
+.specialGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.specialGrid>a{display:flex;position:relative;isolation:isolate;align-items:center;overflow:hidden;background:linear-gradient(120deg,#102948,#185085);color:white;border-radius:20px;padding:27px}
+.specialGrid>a:nth-child(2){background:linear-gradient(120deg,#173b48,#175b69)}
+.specialGrid small{color:#8ce8ee;font-size:14px;font-weight:700}
+.specialGrid h3{margin:6px 0}.specialGrid p{font-size:15px;color:#e1f1ff;max-width:17em}
+.specialGrid b{display:block;margin-top:17px;font-size:15px;color:#ffc78d}
+.specialGrid svg,.studyArt{position:absolute;width:34%;right:0;z-index:-1}
+.studyArt{aspect-ratio:1;border-radius:50%;background:url(lin.webp) 99% 28%/213% auto;right:-3%}
+.specialGrid>a:hover h3{text-decoration:underline}
+.passportBox{background:#f1f6fc;border-radius:21px;padding:25px}
+#score{font-size:17px;color:#12579b}#badges{margin:20px 0}
+#badges>div{padding:16px 18px;border-radius:15px;background:white}
+.badgetop{margin-bottom:8px}.badgetop b{color:var(--tone)}.badgetop small{display:block;color:#54687e}
+.badgetop .emblem{background:var(--tint)}.unearned .emblem{filter:grayscale(1);opacity:.55}
+.badgeStep{display:block;font-size:15px;padding:7px 0;border-top:1px solid #dbe7ef;color:#385878}
+.badgeStep.earned{color:#087260;font-weight:bold}
+.coach{flex-wrap:nowrap}.avatar{display:inline-block;width:48px;height:48px;flex-shrink:0;border-radius:50%;background:url(lin.webp) 91% 20%/335% auto;box-shadow:0 0 0 2px white}
+.avatar.bot{background-size:430% auto;background-position:32.5% 49%}
+.tools8 button,#trail8 button,#jump8{cursor:pointer;color:var(--ocean8);background:white;border:1px solid #b4cce0;border-radius:12px;padding:7px 13px;line-height:1.6;font-weight:bold;font-size:15px}
+.tools8 a{margin-left:auto;font-weight:700;font-size:15px}
+#localNote{display:block;color:var(--muted8);font-size:14px;margin-top:10px}
+#trail8{background:#eff6ff;border-radius:16px;padding:12px 16px;margin:0 0 20px;font-size:15px;line-height:1.6;color:#12385d}
+#trail8:empty{display:none}.missionHead{flex-wrap:nowrap}
+.missionHead>div{flex:1}.missionHead small{font-size:13px;color:#1c5794;display:block}
+#trail8 .act8,#jump8{color:white;background:#144b88;border-color:#144b88;white-space:nowrap}
+#trail8 .answer8{padding:12px 0 4px;border-top:1px solid #c6daee;margin-top:12px}
+#trail8 .choices8{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+#trail8 .choices8 button{text-align:left;white-space:normal}
+#trail8 button:hover,.tools8 button:hover{border-color:#fb7836}
+#trail8 [aria-pressed=true]{background:#d8efff}
+#trail8 .coach{margin:8px 0 0}#trail8 .coach:empty{display:none}
+#trail8 .bottom8{display:flex;flex-wrap:wrap;gap:12px;margin-top:9px;font-weight:bold}
+#jump8{position:fixed;right:16px;bottom:16px;z-index:8;box-shadow:0 6px 22px #03254a40;border-radius:24px}
+#jump8[hidden],#trail8 [hidden]{display:none}
+main .crumb{margin:16px 0;font-size:14px}
+@media(max-width:1080px){
+header nav{gap:15px}header nav a{font-size:14px}.path8{padding:17px}.path8 h3{font-size:20px}.path8 .emblem{width:43px;height:43px;right:10px}.emblem svg{width:29px;height:29px}
+.specialGrid>a{padding:22px 17px}.specialGrid h3{font-size:19px}.specialGrid p{max-width:15em}.specialGrid svg,.studyArt{width:28%}
+#welcome img{width:67%;right:-7%;object-position:58% 30%}#welcome p{max-width:43%}
+}
+@media(max-width:900px){
+header.wrap{height:68px}header nav.open{z-index:20;align-items:center}.passportLink{grid-column:1/-1}
+#paths,#badges{gap:10px}.path8 .emblem{position:static;margin:0 0 10px}.path8 p{min-height:52px}
+#badges>div{padding:13px}.specialGrid{grid-template-columns:1fr}.specialGrid svg,.studyArt{width:170px;right:0}.specialGrid p{max-width:65%}
+#welcome .btn{font-size:14px;padding:10px 15px}
+}
+@media(max-width:760px){
+#welcome .wrap{display:flex;flex-direction:column}#welcome img{position:static;order:2;aspect-ratio:1.8;height:auto;width:112%;margin:0 -6%;mask-image:linear-gradient(transparent,#000 14%)}
+.intro8{padding:28px 0 4px}#welcome p{max-width:none;font-size:15px}#welcome h1{font-size:clamp(33px,10vw,48px);margin:10px 0}.eyebrow{font-size:12px}
+#welcome .actions{margin-top:16px}#museum .bar{margin:32px 0 15px}
+#paths,#badges{grid-template-columns:1fr}.path8{padding:16px 18px}.path8 .emblem{position:absolute;width:52px;height:52px;right:16px}
+.path8 p{min-height:0;margin:0 0 10px;font-size:14px}.path8 h3{margin:3px 0}.path8 .end8{padding-top:9px}
+.quick strong{width:100%}.quick a{padding:4px 10px;font-size:14px}
+.specialGrid svg,.studyArt{width:29%;right:-3%}.specialGrid>a>div:first-child{width:77%}.specialGrid p{max-width:none}
+.passportBox{padding:15px}.tools8 a{margin-left:0}
+#passport .bar{align-items:start;flex-direction:column;gap:5px}
+#trail8{padding:10px 12px;font-size:14px}.missionHead{align-items:start;flex-wrap:wrap;gap:8px}
+.missionHead>div{min-width:62%}#trail8 .act8{margin-left:46px;font-size:14px;padding:5px 11px}
+.avatar{width:38px;height:38px}footer small{display:block}
+}
+@media(max-width:380px){#welcome .btn{padding:9px 11px}.quick{gap:5px}.path8 .emblem{width:38px;height:38px}.tools8{gap:5px}.tools8 button{padding:6px 8px}}
+@media print{#trail8,#jump8,header,#menu{display:none!important}}
