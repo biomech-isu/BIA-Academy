@@ -101,3 +101,13 @@ header.wrap{height:68px}header nav.open{z-index:20;align-items:center}.passportL
 }
 @media(max-width:380px){#welcome .btn{padding:9px 11px}.quick{gap:5px}.path8 .emblem{width:38px;height:38px}.tools8{gap:5px}.tools8 button{padding:6px 8px}}
 @media print{#trail8,#jump8,header,#menu{display:none!important}}
+
+.journey,.extend{margin:24px 0 12px;padding:20px;border-radius:16px;background:#edf6ff;color:#15365a;text-align:left;font-size:16px;line-height:1.75}
+.journey p{margin:12px 0;color:#15365a;font-size:17px;line-height:1.7}
+.journey a,.extend a{display:inline-block;color:#154882;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.journey a.forward{background:#154882;padding:10px 16px;color:white;border-radius:10px;text-decoration:none}
+.extend{margin-top:12px;background:#fff5e6}
+.extend a{margin:6px 16px 0 0}
+.journey a:hover,.extend a:hover{color:#9d3900}
+.journey a.forward:hover{background:#0e3058;color:white}
+nav.journey{display:block;font-weight:400}

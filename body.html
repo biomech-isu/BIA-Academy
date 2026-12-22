@@ -1,7 +1,7 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>人體奧秘館｜BIA Academy</title><meta name="description" content="義守大學 BIA Lab 高中生專區。和林教授、小B一起探索人體力學、醫療器材與醫工職涯。"><link rel="stylesheet" href="style.css"><script defer src="site.js"></script><link rel="stylesheet" href="atlas.css?v=3"><script defer src="bones.js?v=3"></script><script defer src="motion.js?v=3"></script><script defer src="atlas.js?v=3"></script><link rel="stylesheet" href="museum.css?v=8"><script defer src="museum.js?v=8"></script></head><body>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>人體奧秘館｜BIA Academy</title><meta name="description" content="義守大學 BIA Lab 高中生專區。和林教授、小B一起探索人體力學、醫療器材與醫工職涯。"><link rel="stylesheet" href="style.css"><script defer src="site.js"></script><link rel="stylesheet" href="atlas.css?v=3"><script defer src="bones.js?v=3"></script><script defer src="motion.js?v=3"></script><script defer src="atlas.js?v=flow1"></script><link rel="stylesheet" href="museum.css?v=flow1"><script defer src="museum.js?v=flow1"></script></head><body>
 <header class="wrap"><a href="./" class="brand"><span class="mark"></span><span>BIA Academy<small>生物力學線上科學館</small></span></a><button id="menu" aria-expanded="false" aria-controls="nav">☰ 選單</button><nav id="nav"><a href="./#halls">六大展館</a><a href="./#routes">學習路線</a><a href="./#special">進階實驗</a><a href="learn.html">自主學習</a><a href="./#passport" class="passportLink"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="3"/><circle cx="12" cy="10" r="4.6"/><path d="M8 10h8m-4-4q-4 4 0 8m0-8q4 4 0 8m-4 4h8"/></svg>學習護照 <span id="stamps">0/9</span></a></nav></header>
 <main><div class="wrap"><div class="crumb"><a href="./">科學館首頁</a>　/　<a href="./#halls">六大展館</a>　/　01</div><div id="trail8"></div><div class="tag">01　BODY MECHANICS</div>
-<h1 class="anTitle">人體奧秘館 <small>動態關節與生物力學 V3.0</small></h1>
+<h1 class="anTitle">人體奧秘館 <small>動態關節與生物力學</small></h1>
 <div id="modes" role="group" aria-label="探索模式"><button data-joint="9">膝蓋落地</button><button data-joint="6">腰椎前彎</button><button data-joint="5">手肘屈伸</button><button data-joint="1">下顎開合</button><button data-joint="0">人體透視</button></div>
 <section class="atlas" aria-label="互動式人體模型">
 <div id="view">
@@ -31,11 +31,11 @@
 <a id="more"></a>
 </div>
 </section>
-<div class="links"><a href="design.html">進入 V4.0 醫療器材互動實驗室 →</a></div>
+
 <p class="usage">青色圓圈表示旋轉支點。側面黃箭頭表示力的方向，青色虛線的水平段是力臂。播放為慢速動作示意，與計算時間無關。選「人體透視」可切換體表、骨骼及 12 個部位。拖曳旋轉・雙指或滾輪縮放・點選標記看解說。橘色表示選取範圍，並非受力大小。</p>
 <details class="credit"><summary>模型說明與資料來源</summary><p>動作以簡化的旋轉軸示範，滑桿數值為假設條件，骨架長度不隨參數改變。參考 <a href="https://openstax.org/books/physics/pages/8-1-linear-momentum-force-and-impulse">衝量與動量</a>、<a href="https://openstax.org/books/college-physics/pages/9-6-forces-and-torques-in-muscles-and-joints">人體力矩</a>、<a href="https://pubmed.ncbi.nlm.nih.gov/3467052/">後牙咬合的力學優勢</a>。</p><p>骨架是配合體表姿勢繪製的三維教學示意，僅呈現主要骨骼，手足小骨與關節形狀經過簡化。橘色標出相關骨群，部分骨頭會跨越兩個關節。心臟只在體表模式標示大致位置。透視效果由圖層混合產生，不能用於影像判讀、量測或診斷。網格線顯示圖形的三角面，並非有限元素分析結果。</p><p>模型改編自 <a href="https://github.com/UMRAM-Bilkent/supine-human-model">UMRAM-Bilkent / Quaternius（CC0）</a>，轉為直立視角、合併頂點並平滑顯示。延伸閱讀：<a href="https://openstax.org/details/books/anatomy-and-physiology-2e">OpenStax《Anatomy and Physiology 2e》第 7、8 章</a>、<a href="lab.html">手臂力矩實驗</a>。</p></details>
 <article><div class="tag">延伸探究</div><h2 id="landing">跳起來再落地，膝蓋為什麼會彎？</h2><p>膝蓋彎曲，讓身體多了一點減速的時間。從腳底一路往上，看看骨骼、關節與肌肉怎麼合作。</p>
 <details open><summary>腳底先碰到地面，力往哪裡走？</summary><p>腳推地面，地面也對腳施力。落地時，腳踝、膝蓋與髖關節一起活動，肌肉控制身體慢下來。把一段球賽影片放慢，你能找出腳剛接觸地面的那一格嗎？</p></details><details><summary>小B問：減速時間變成兩倍，力也變兩倍嗎？</summary><p>假設一個人的質量相同，垂直速度都從向下 2 公尺／秒變為零。減速時間從 0.1 秒增加到 0.2 秒，平均向上的合力會減半。地面還要支撐體重，所以平均地面反作用力並不會剛好減半。</p></details><details><summary>進階探索｜衝量怎麼算？</summary><p>取向上為正，平均合力 × 時間 ＝ 質量 × 速度變化。以 50 公斤為例，平均合力從 1,000 牛頓降到 500 牛頓。加上約 490 牛頓的體重，平均地面反作用力分別約為 1,490 和 990 牛頓。這些是全身平均外力，無法直接推算膝關節內的峰值。</p></details><details><summary>換個部位｜為什麼手肘像槓桿？</summary><p>手肘可以當作轉動的支點。手掌托著書時，書的重量會使前臂往下轉。肌肉透過肌腱拉動骨頭，讓前臂保持水平。到虛擬力學實驗室試試改變力臂。</p></details>
-<div class="links"><a href="lab.html" >試試手臂力矩實驗 ↗</a></div>
-<div class="jump"><a href="./#halls">← 所有展館</a><a href="applications.html">下一館　生物力學應用館 →</a></div></article></div></main>
-<footer><div class="wrap"><div class="bar"><span>義守大學　生物力學創新應用實驗室<small> BIA Academy · V8.0</small></span><a href="./#routes">學習路線</a><a href="https://biomech-isu.github.io/BIA-Lab/">返回 BIA Lab ↗</a></div></div></footer></body></html>
+
+<nav class="journey" aria-label="展館導覽"><a href="./#halls">← 六大展館</a><p>觀察過骨骼和關節，再看看跑鞋如何影響我們的動作。</p><a class="forward" href="applications.html">探索生物力學應用 →</a></nav></article></div></main>
+<footer><div class="wrap"><div class="bar"><span>義守大學　生物力學創新應用實驗室<small> BIA Academy</small></span><a href="./#routes">學習路線</a><a href="https://biomech-isu.github.io/BIA-Lab/">返回 BIA Lab ↗</a></div></div></footer></body></html>

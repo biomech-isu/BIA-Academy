@@ -103,7 +103,9 @@ function challenge(){
   btn.textContent=done[i]?'✓ 已集章':met?'回答問題':'前往操作 ↓'
   bottom.replaceChildren()
   if(done[i]){
-   const n=following(i+1)
+   const start=i-i%3
+   const n=[start+(i+1)%3,start+(i+2)%3].find(j=>!done[j])
+   if(n===undefined)bottom.append(el('b','',route[0]+'完成！'))
    if(n!==undefined)bottom.append(link(n,'下一站 · '+tasks[n][1]+' →'))
   }
   const passport=el('a','','查看護照 →');passport.href='./#passport';bottom.append(passport)

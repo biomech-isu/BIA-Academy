@@ -114,7 +114,7 @@ $('save').onclick=()=>{
    '我的回答　'+(a.answer<0?'尚未作答':d.choices[a.answer]+(a.answer===d.ok?'（正確）':'（再想想）')),
    '我的觀察　'+a.notes,...d.refs.map(r=>r.join('　'))].join('\r\n')
  })
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffBIA Academy V6.0　研究學習紀錄　'+$('progress').textContent+'\r\n\r\n'+sections.join('\r\n\r\n')],{type:'text/plain;charset=utf-8'}))
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffBIA Academy　研究學習紀錄　'+$('progress').textContent+'\r\n\r\n'+sections.join('\r\n\r\n')],{type:'text/plain;charset=utf-8'}))
  a.download='BIA-Research.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 $('next').onclick=()=>{location.hash=names[(names.indexOf(id)+1)%5];$('cases').scrollIntoView()}

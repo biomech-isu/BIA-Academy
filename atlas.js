@@ -15,7 +15,7 @@ const parts=[
 ['腳踝',[-.33,-2.45,.04],'踮腳時，哪裡像槓桿？','以前腳掌為支點，小腿肌肉透過跟腱向上拉腳跟，讓身體升高。腳踝位置、跟腱和前腳掌的相對距離都會影響力矩。','從側面找出腳跟與前腳掌。當腳跟升高，身體的支撐範圍會怎麼改變？','lab'],
 ['足部',[.34,-2.68,.39],'足弓如何幫助我們走路？','走路時，足弓在承重下會稍微變形，再回復形狀。足部的肌肉、韌帶和足底筋膜一起參與支撐與能量儲存。','看看紙橋實驗，試著比較同樣的材料改變形狀後，承載能力有什麼不同。','learn']]
 const $=id=>document.getElementById(id),canvas=$('human'),ctx=canvas.getContext('2d'),space=$('space')
-const links={landing:['看落地力學的計算','#landing'],lab:['試試手臂力矩實驗','lab.html'],applications:['探索力學應用','applications.html'],research:['探索 BIA Lab 研究','https://biomech-isu.github.io/BIA-Lab/research.html'],design:['探索醫材研發','design.html'],learn:['做紙橋實驗','learn.html']}
+const links={landing:['看落地力學的計算','#landing'],lab:['試試手臂力矩實驗','lab.html'],applications:['探索力學應用','applications.html'],research:['探索 BIA Lab 研究','https://biomech-isu.github.io/BIA-Lab/research.html'],design:['探索醫材研發','design.html'],learn:['做紙橋實驗','learn.html#paper']}
 let yaw=0,pitch=0,zoom=1,active=9,wire=false,labels=true,W,H,D,vertices,faces,normals,frame,points=[],mirror=[]
 const surface=document.createElement('canvas'),paintBones=makeSkeleton()
 let opacity=.32

@@ -1,8 +1,8 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>虛擬有限元素分析實驗室｜BIA Academy</title><meta name="description" content="義守大學 BIA Lab 高中生專區。和林教授、小B一起探索人體力學、醫療器材與醫工職涯。"><link rel="stylesheet" href="style.css"><script defer src="site.js"></script><link rel="stylesheet" href="fea.css"><script defer src="fea.js"></script><link rel="stylesheet" href="museum.css?v=8"><script defer src="museum.js?v=8"></script></head><body>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>虛擬有限元素分析實驗室｜BIA Academy</title><meta name="description" content="義守大學 BIA Lab 高中生專區。和林教授、小B一起探索人體力學、醫療器材與醫工職涯。"><link rel="stylesheet" href="style.css"><script defer src="site.js"></script><link rel="stylesheet" href="fea.css"><script defer src="fea.js"></script><link rel="stylesheet" href="museum.css?v=flow1"><script defer src="museum.js?v=flow1"></script></head><body>
 <header class="wrap"><a href="./" class="brand"><span class="mark"></span><span>BIA Academy<small>生物力學線上科學館</small></span></a><button id="menu" aria-expanded="false" aria-controls="nav">☰ 選單</button><nav id="nav"><a href="./#halls">六大展館</a><a href="./#routes">學習路線</a><a href="./#special">進階實驗</a><a href="learn.html">自主學習</a><a href="./#passport" class="passportLink"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="3"/><circle cx="12" cy="10" r="4.6"/><path d="M8 10h8m-4-4q-4 4 0 8m0-8q4 4 0 8m-4 4h8"/></svg>學習護照 <span id="stamps">0/9</span></a></nav></header>
 <main class="wrap">
 <div class="crumb"><a href="./">科學館首頁</a>　/　<a href="lab.html">虛擬力學實驗室</a>　/　有限元素分析</div><div id="trail8"></div>
-<div class="tag">V5.0　FINITE ELEMENT LAB</div>
+<div class="tag">FINITE ELEMENT LAB</div>
 <h1>虛擬有限元素分析實驗室</h1>
 <div class="models" role="group" aria-label="試件"><button data-m="plate">實心骨板</button><button data-m="window">開孔骨板</button><button data-m="shaft">長骨骨幹</button><button data-m="cage">脊椎融合器</button></div>
 <div class="bench">
@@ -26,7 +26,7 @@
 <p id="count"></p><div id="warning" role="status"></div>
 <div class="models"><button id="keep" disabled>記錄這組</button><button id="reset">重設試件</button></div>
 </section></div>
-<div class="links"><a href="research.html">進入 V6.0 真實骨科生物力學研究體驗館 →</a></div><section class="note"><h2>小B 的挑戰</h2><p id="task"></p><p id="check"></p></section>
+<section class="note"><h2>小B 的挑戰</h2><p id="task"></p><p id="check"></p></section>
 <section class="book"><h2>實驗紀錄</h2><p id="compare" role="status">記錄第一組，再改變一項參數，對照兩組最大值。</p>
 <div id="rows"></div><div class="models"><button id="csv" disabled>下載紀錄 CSV</button><button id="export" disabled>匯出目前模型與結果</button><button id="clear" disabled>清空紀錄</button></div>
 <small>紀錄暫存在這個分頁，重新整理前請先下載。模型檔使用 JSON 格式。</small></section>
@@ -42,5 +42,5 @@
 <p>先匯出模型作為範本。若使用 ANSYS，請先將線性六面體結果轉為相同 JSON 結構。此處不能直接讀取 .rst 或 .wbpz。檔案只在瀏覽器內處理，切換試件即可離開檢視模式。</p>
 <p>nodes 為 [x,y,z] 節點陣列（mm），U 是按節點排列的扁平位移陣列 [ux,uy,uz,…]（mm），cells 為每格 8 個從 0 起算的節點索引，局部順序 000、001、010、011、100、101、110、111，stress 是每元素一個中心等效應力（MPa）。最多 5,000 元素、12,000 節點及 5 MB。請自行確認拓撲、單位和物理意義。</p>
 <input id="file" type="file" accept=".json" aria-label="選取結果 JSON"><p id="filemsg" role="status"></p></details>
-<div class="links"><a id="studyLink" href="learn.html?topic=fea">前往 V7.0 高中生自主學習中心 →</a></div><div class="jump"><a href="design.html">← 醫療器材互動實驗室</a><a href="learn.html">自主學習 →</a></div></article></main>
-<footer><div class="wrap"><div class="bar"><span>義守大學　生物力學創新應用實驗室<small> BIA Academy · V8.0</small></span><a href="./#routes">學習路線</a><a href="https://biomech-isu.github.io/BIA-Lab/">返回 BIA Lab ↗</a></div></div></footer></body></html>
+<nav class="journey" aria-label="展館導覽"><a href="design.html">← 醫療器材互動實驗室</a><p>看完模型的預測，換你讀一篇骨科研究，找出研究者如何測量與比較。</p><a class="forward" href="research.html">解讀骨科研究案例 →</a></nav><div class="extend"><a id="studyLink" href="learn.html?topic=fea">用有限元素分析規劃專題 →</a></div></article></main>
+<footer><div class="wrap"><div class="bar"><span>義守大學　生物力學創新應用實驗室<small> BIA Academy</small></span><a href="./#routes">學習路線</a><a href="https://biomech-isu.github.io/BIA-Lab/">返回 BIA Lab ↗</a></div></div></footer></body></html>
